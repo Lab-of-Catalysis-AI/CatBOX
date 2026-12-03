@@ -24,6 +24,9 @@ def run_cas(f, args):
 
     kwargs = {"continuous_kern_type": args.continuous_kern_type, "num_mixtures1": args.num_mixtures1,
               "num_mixtures2": args.num_mixtures2}
+    if args.continuous_kern_type == "smk":
+        # The runner takes Cauchy then Gaussian; the spectral kernel takes Gaussian then Cauchy.
+        kwargs["num_mixtures1"], kwargs["num_mixtures2"] = args.num_mixtures2, args.num_mixtures1
 
 
     # Set random seed to ensure reproducibility
